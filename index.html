@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arpegios · Violín — Mayores y Menores</title>
+  <meta name="description" content="Guía interactiva de arpegios mayores y menores para violín: construcción, notas, audio, diagrama del diapasón, metrónomo y quiz de oído." />
+
+  <!-- Favicon (violín en SVG, sin archivo extra) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%BB%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph / compartir -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Arpegios de Violín — Guía interactiva" />
+  <meta property="og:description" content="Arpegios mayores y menores con audio, diapasón, metrónomo y quiz de oído." />
+  <meta property="og:image" content="arpegiosviolin.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-grid">
+      <a class="brand" href="#" aria-label="Inicio Musicala">
+        <img src="logo.png" alt="Musicala" class="logo">
+      </a>
+      <h1 class="title">Arpegios de Violín</h1>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">🌙</button>
+    </div>
+  </header>
+
+  <section class="bighero wrap">
+    <div class="bighero-copy">
+      <span class="eyebrow">Guía interactiva · Violín</span>
+      <h2 class="bighero-title">Domina los <em>arpegios</em><br>mayores y menores</h2>
+      <p class="bighero-sub">Escucha, compara y entrena tu oído. Las tríadas <strong>1–3–5</strong> del violín, a un clic.</p>
+      <div class="bighero-cta">
+        <a href="#explorar" class="btn-primary">Explorar arpegios ↓</a>
+        <a href="#quiz" class="btn-ghost">Probar el quiz 👂</a>
+      </div>
+    </div>
+    <figure class="bighero-art">
+      <img src="arpegiosviolin.jpg" alt="Arpegios en violín: mano izquierda formando tríadas a lo largo del diapasón">
+    </figure>
+  </section>
+
+  <main class="wrap">
+    <section class="intro">
+      <div class="intro-text">
+        <h2>¿Qué es un arpegio (sin enredarnos)?</h2>
+        <p>
+          Un <strong>arpegio</strong> es tocar, una por una, las notas que forman un acorde. En lugar de sonar juntas,
+          suenan en secuencia (como una “cuerda rota”). Para nosotros en violín, sirve para:
+        </p>
+        <ul>
+          <li><strong>Ubicación en el diapasón:</strong> entender dónde caen las notas de un acorde en distintas cuerdas/posiciones.</li>
+          <li><strong>Entonación y limpieza:</strong> afinar terceras y quintas con el oído muy consciente.</li>
+          <li><strong>Conexión mano-arco:</strong> cambios de cuerda controlados y arcos parejos.</li>
+        </ul>
+
+        <h3>Construcción básica</h3>
+        <div class="construction">
+          <div class="card">
+            <h4>Arpegio mayor</h4>
+            <p>Se construye con los <strong>grados 1–3–5</strong> de la escala (tónica, tercera mayor, quinta justa).</p>
+            <code class="pill">1 – 3 – 5</code>
+          </div>
+          <div class="card">
+            <h4>Arpegio menor</h4>
+            <p>Se construye con los <strong>grados 1–3♭–5</strong> (tónica, tercera menor, quinta justa).</p>
+            <code class="pill">1 – 3♭ – 5</code>
+          </div>
+        </div>
+
+        <details class="note">
+          <summary>¿Qué significan los números tipo <code>20</code>, <code>22</code>, <code>10</code>?</summary>
+          <p>
+            Es una <strong>representación numérica cuerda-dedo</strong> muy útil para leer rápido:
+          </p>
+          <ul>
+            <li>El primer dígito es la <strong>cuerda</strong>: <code>4</code>=Sol, <code>3</code>=Re, <code>2</code>=La, <code>1</code>=Mi.</li>
+            <li>El segundo dígito es el <strong>dedo</strong>: <code>0</code> al aire, <code>1</code> primer dedo, etc.</li>
+            <li>Los signos <code>+</code>/<code>−</code> indican la variante (sostenido/bemol) o ajuste de posición según la hoja fuente.</li>
+          </ul>
+          <p>Abajo verán las tablas tal cual aparecen en sus hojas (respetando esa codificación).</p>
+        </details>
+      </div>
+    </section>
+
+    <div id="explorar" class="explore-head">
+      <nav class="tabs" aria-label="Cambiar grupo de arpegios">
+        <button class="tab is-active" data-tab="mayores" aria-controls="panel-mayores" aria-selected="true">Mayores</button>
+        <button class="tab" data-tab="menores" aria-controls="panel-menores" aria-selected="false">Menores</button>
+      </nav>
+      <div class="toolbar">
+        <input id="search" type="search" class="search" placeholder="🔎 Filtrar tonalidad…" aria-label="Filtrar arpegios">
+        <span id="search-count" class="search-count"></span>
+      </div>
+    </div>
+
+    <!-- Panel: Mayores -->
+    <section id="panel-mayores" class="panel is-active" role="region" aria-label="Arpegios mayores">
+      <h2>Arpegios Mayores</h2>
+      <p class="lede">
+        Construcción: <strong>1–3–5</strong>. Pulsa <strong>▶</strong> para escuchar cada arpegio.
+      </p>
+      <div class="arp-grid" id="table-mayores"></div>
+
+      <aside class="tips">
+        <h3>Tips rápidos para mayores</h3>
+        <ul>
+          <li>Piensa “<strong>1–3–5</strong>” cantando las alturas antes de tocar: oreja manda.</li>
+          <li>Arco parejo en cada cambio de cuerda; evita golpes bruscos al saltar.</li>
+          <li>Revisa terceras mayores: suenan “luminosas”; si se apagan, probablemente está baja.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Panel: Menores -->
+    <section id="panel-menores" class="panel" role="region" aria-label="Arpegios menores">
+      <h2>Arpegios Menores</h2>
+      <p class="lede">
+        Construcción: <strong>1–3♭–5</strong>. Pulsa <strong>▶</strong> para escuchar cada arpegio.
+      </p>
+      <div class="arp-grid" id="table-menores"></div>
+
+      <aside class="tips">
+        <h3>Tips rápidos para menores</h3>
+        <ul>
+          <li>La <strong>tercera menor</strong> tiende a quedar alta: escucha el color “tristecito” y ajústala.</li>
+          <li>Evita “arrastrar” el dedo en cambios de cuerda; levanta y coloca limpio.</li>
+          <li>Practica lentamente en <em>mecánica de mano</em> y luego sube el arco/tempo.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Quiz de oído -->
+    <section class="extras" id="quiz">
+      <h2>👂 Quiz de oído: ¿mayor o menor?</h2>
+      <p class="lede">Suena un arpegio al azar. Adivina su calidad y educa tu oído.</p>
+      <div class="quiz-grid">
+        <button id="quiz-play" class="btn-primary">🔊 Suena un arpegio</button>
+        <div class="quiz-answers">
+          <button class="quiz-ans" data-q="mayor" disabled>Mayor</button>
+          <button class="quiz-ans" data-q="menor" disabled>Menor</button>
+          <button class="quiz-ans quiz-replay" id="quiz-replay" disabled title="Volver a oír">🔁</button>
+        </div>
+        <div class="quiz-score">
+          <span id="quiz-feedback" class="quiz-feedback"></span>
+          <small>Aciertos: <strong id="quiz-hits">0</strong> / <span id="quiz-total">0</span></small>
+        </div>
+      </div>
+    </section>
+
+    <section class="extras">
+      <h2>Cómo estudiarlo (versión express y útil)</h2>
+      <ol>
+        <li><strong>Mapea</strong> 1–3–5 en el diapasón cantando cada nota.</li>
+        <li><strong>Ritmo estable</strong>: negras primero; luego corcheas derechas.</li>
+        <li><strong>Arco</strong>: todo hacia abajo/arriba por bloques de cuerda, luego alternado.</li>
+        <li><strong>Contrasta</strong> mayor vs. menor en la misma tónica (LaM ↔ Lam) para educar oído.</li>
+      </ol>
+      <p class="disclaimer">⚠️ Las digitaciones <em>cuerda-dedo</em> provienen de las hojas de clase. Algunas tonalidades avanzadas (dobles sostenidos, posiciones altas) conviene confirmarlas con tu profesor. Las filas marcadas «—» están pendientes de codificar.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <small>© Musicala — Guía didáctica de arpegios en violín.</small>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
