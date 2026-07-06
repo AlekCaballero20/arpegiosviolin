@@ -83,6 +83,10 @@ function playArpeggio(pcs, step = 0.42) {
   pcsToFreqs(pcs).forEach((f, i) => playNote(f, t0 + i * step));
 }
 
+function pcsForOctaves(pcs, octaves = 1) {
+  return octaves === 2 ? [...pcs, pcs[0], pcs[1], pcs[2], pcs[0]] : pcs;
+}
+
 /* =========================================================
    RENDER de tablas
    ========================================================= */
@@ -102,9 +106,12 @@ function renderTable(tipo) {
     html += `<article class="arp-card" data-name="${a.name.toLowerCase()}">
       <header class="arp-head">
         <h3 class="arp-name">${a.name}</h3>
-        <button class="play-btn" data-tipo="${tipo}" data-idx="${idx}" aria-label="Escuchar ${a.name}">
-          <span class="play-ico">▶</span>
-        </button>
+        <div class="arp-actions">
+          <button class="expand-btn" data-tipo="${tipo}" data-idx="${idx}" aria-label="Ver ${a.name} en grande" title="Ver en grande">⛶</button>
+          <button class="play-btn" data-tipo="${tipo}" data-idx="${idx}" aria-label="Escuchar ${a.name}">
+            <span class="play-ico">▶</span>
+          </button>
+        </div>
       </header>
       <div class="arp-notes">${chips}</div>
       <div class="arp-code"><span class="arp-code-label">cuerda-dedo</span>${codes}</div>
@@ -119,6 +126,11 @@ function renderTable(tipo) {
 // Delegación de eventos para play
 document.querySelectorAll('.arp-grid').forEach(grid => {
   grid.addEventListener('click', e => {
+    const expandBtn = e.target.closest('.expand-btn');
+    if (expandBtn) {
+      openPresentation(expandBtn.dataset.tipo, Number(expandBtn.dataset.idx));
+      return;
+    }
     const btn = e.target.closest('.play-btn');
     if (!btn) return;
     const { tipo, idx } = btn.dataset;
@@ -127,6 +139,70 @@ document.querySelectorAll('.arp-grid').forEach(grid => {
     void btn.offsetWidth;
     btn.closest('.arp-card').classList.add('pulse');
   });
+});
+
+/* VISTA GRANDE / MODO CLASE */
+const presentation = document.getElementById('arp-presentation');
+const presentationName = document.getElementById('presentation-name');
+const presentationQuality = document.getElementById('presentation-quality');
+const presentationNotes = document.getElementById('presentation-notes');
+const presentationCode = document.getElementById('presentation-code');
+const presentationPlay = document.getElementById('presentation-play');
+const presentationClose = document.getElementById('presentation-close');
+const octaveButtons = presentation.querySelectorAll('.octave-btn');
+let presentedArpeggio = null, presentedType = null, presentedOctaves = 2;
+
+function renderPresentation() {
+  if (!presentedArpeggio) return;
+  const notes = presentedArpeggio.notes.split('–').map(n => n.trim());
+  const degrees = presentedType === 'mayores' ? ['1', '3', '5'] : ['1', '♭3', '5'];
+  const sequence = presentedOctaves === 2 ? [...notes, ...notes, notes[0]] : notes;
+  const sequenceDegrees = presentedOctaves === 2
+    ? [...degrees, '8', presentedType === 'mayores' ? '10' : '♭10', '12', '15']
+    : degrees;
+  presentationName.textContent = presentedArpeggio.name;
+  presentationQuality.textContent = presentedType === 'mayores' ? 'Arpegio mayor' : 'Arpegio menor';
+  presentationNotes.innerHTML = sequence.map((note, i) =>
+    `<span class="presentation-note note-${i % 3}"><b>${sequenceDegrees[i]}</b>${note}</span>`
+  ).join('');
+  presentationCode.innerHTML = `<span>Digitación base</span>${presentedArpeggio.code.map(code => `<code>${code}</code>`).join('')}`;
+  presentationPlay.textContent = `▶ Escuchar · ${presentedOctaves} ${presentedOctaves === 1 ? 'octava' : 'octavas'}`;
+  octaveButtons.forEach(button => button.classList.toggle('is-active', Number(button.dataset.octaves) === presentedOctaves));
+}
+
+function openPresentation(tipo, idx) {
+  presentedType = tipo;
+  presentedArpeggio = ARPEGIOS[tipo][idx];
+  presentedOctaves = 2;
+  renderPresentation();
+  presentation.classList.add('is-open');
+  presentation.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('presentation-open');
+  presentationClose.focus();
+  if (presentation.requestFullscreen && !document.fullscreenElement) presentation.requestFullscreen().catch(() => {});
+}
+
+function closePresentation() {
+  presentation.classList.remove('is-open');
+  presentation.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('presentation-open');
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+
+octaveButtons.forEach(button => button.addEventListener('click', () => {
+  presentedOctaves = Number(button.dataset.octaves);
+  renderPresentation();
+}));
+presentationPlay.addEventListener('click', () => {
+  if (presentedArpeggio) playArpeggio(pcsForOctaves(presentedArpeggio.pcs, presentedOctaves));
+});
+presentationClose.addEventListener('click', closePresentation);
+presentation.addEventListener('click', event => { if (event.target === presentation) closePresentation(); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && presentation.classList.contains('is-open')) closePresentation();
+});
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && presentation.classList.contains('is-open')) closePresentation();
 });
 
 /* =========================================================

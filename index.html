@@ -172,6 +172,27 @@
     </div>
   </footer>
 
+  <div id="arp-presentation" class="arp-presentation" role="dialog" aria-modal="true"
+       aria-labelledby="presentation-name" aria-hidden="true">
+    <div class="presentation-shell">
+      <div class="presentation-topbar">
+        <span class="presentation-label">Modo clase · Arpegio</span>
+        <button id="presentation-close" class="presentation-close" type="button" aria-label="Cerrar vista grande">✕</button>
+      </div>
+      <div class="presentation-content">
+        <p id="presentation-quality" class="presentation-quality"></p>
+        <h2 id="presentation-name" class="presentation-name"></h2>
+        <div class="octave-switch" role="group" aria-label="Cantidad de octavas">
+          <button class="octave-btn is-active" type="button" data-octaves="1">1 octava</button>
+          <button class="octave-btn" type="button" data-octaves="2">2 octavas</button>
+        </div>
+        <div id="presentation-notes" class="presentation-notes"></div>
+        <div id="presentation-code" class="presentation-code"></div>
+        <button id="presentation-play" class="presentation-play" type="button">▶ Escuchar arpegio</button>
+      </div>
+    </div>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
